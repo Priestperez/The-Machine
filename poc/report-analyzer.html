@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProtocolActions Security Analysis - POC Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        select, input, button {
+            padding: 10px 15px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        input {
+            border: 2px solid #ddd;
+            min-width: 200px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .metric-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .findings-container {
+            display: grid;
+            gap: 15px;
+        }
+
+        .finding-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .finding-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .finding-card.critical {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .finding-card.high {
+            border-left-color: #fd7e14;
+            background: #fffaf0;
+        }
+
+        .finding-card.medium {
+            border-left-color: #ffc107;
+            background: #fffff0;
+        }
+
+        .finding-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .finding-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .severity-critical {
+            background: #dc3545;
+            color: white;
+        }
+
+        .severity-high {
+            background: #fd7e14;
+            color: white;
+        }
+
+        .severity-medium {
+            background: #ffc107;
+            color: black;
+        }
+
+        .severity-low {
+            background: #28a745;
+            color: white;
+        }
+
+        .finding-body {
+            margin-bottom: 15px;
+        }
+
+        .finding-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .finding-location {
+            font-size: 0.9em;
+            color: #888;
+            font-family: 'Courier New', monospace;
+            background: #f0f0f0;
+            padding: 8px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .code-snippet {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            margin: 10px 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .code-snippet .highlight {
+            background: #264f78;
+            color: #fff;
+            padding: 2px 4px;
+        }
+
+        .swc-reference {
+            display: inline-block;
+            background: #e7f3ff;
+            border-left: 3px solid #667eea;
+            padding: 8px 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .swc-reference a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .swc-reference a:hover {
+            text-decoration: underline;
+        }
+
+        .ai-explanation {
+            background: #f0f8ff;
+            border-left: 3px solid #667eea;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+
+        .ai-explanation-header {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .mitigation-list {
+            background: #f9f9f9;
+            border-left: 3px solid #28a745;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .mitigation-list h4 {
+            color: #28a745;
+            margin-bottom: 8px;
+        }
+
+        .mitigation-list ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .confidence-score {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 1.1em;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            align-items: center;
+        }
+
+        .pagination button {
+            padding: 8px 12px;
+        }
+
+        .pagination span {
+            color: #666;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔒 Security Analysis Dashboard</h1>
+            <p>ProtocolActions.sol - Vulnerability Assessment Report</p>
+        </header>
+
+        <div class="content">
+            <!-- Metrics Section -->
+            <div class="metrics-grid" id="metricsGrid">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Severity Statistics -->
+            <div class="stats-row" id="statsRow">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls">
+                <div class="control-group">
+                    <label>Filter by Type:</label>
+                    <select id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="REENTRANCY">Reentrancy</option>
+                        <option value="INTEGER_OVERFLOW">Integer Overflow</option>
+                        <option value="TIMESTAMP_DEPENDENCY">Timestamp Dependency</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Filter by Severity:</label>
+                    <select id="severityFilter">
+                        <option value="">All Severities</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <input type="text" id="searchInput" placeholder="Search findings..." />
+                </div>
+
+                <div class="control-group">
+                    <button onclick="resetFilters()">Reset Filters</button>
+                </div>
+            </div>
+
+            <!-- Findings Section -->
+            <div class="findings-container" id="findingsContainer">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <footer>
+            <p>Generated by The Machine Security Analyzer | Analysis Timestamp: <span id="timestamp"></span></p>
+        </footer>
+    </div>
+
+    <script>
+        let reportData = null;
+        let filteredFindings = [];
+        let currentPage = 1;
+        const itemsPerPage = 10;
+
+        // Load and process report data
+        async function loadReport() {
+            try {
+                // Replace with actual path when running
+                const response = await fetch('../reports/ProtocolActions-report.json');
+                reportData = await response.json();
+                
+                initializeView();
+            } catch (error) {
+                console.error('Error loading report:', error);
+                // Fallback for demo purposes
+                loadMockData();
+            }
+        }
+
+        function loadMockData() {
+            // Sample data structure for demonstration
+            reportData = {
+                "metadata": {
+                    "contractName": "ProtocolActions",
+                    "filePath": "contracts/ProtocolActions.sol",
+                    "analysisTimestamp": new Date().toISOString(),
+                    "totalFindings": 84
+                },
+                "summary": {
+                    "totalFindings": 84,
+                    "bySeverity": {
+                        "critical": 74,
+                        "high": 6,
+                        "medium": 4,
+                        "low": 0,
+                        "info": 0
+                    }
+                },
+                "scoring": {
+                    "overallScore": 2.89,
+                    "riskLevel": "CRITICAL"
+                },
+                "findings": [
+                    {
+                        "id": "ProtocolActions-REENTRANCY-94-1",
+                        "type": "REENTRANCY",
+                        "severity": "CRITICAL",
+                        "title": "Reentrancy Vulnerability - Call Before State Update",
+                        "description": "External call happens before state modification",
+                        "location": {
+                            "file": "contracts/ProtocolActions.sol",
+                            "line": 94,
+                            "column": 12
+                        },
+                        "codeSnippet": {
+                            "code": "try IOpenTermLoan(loan).dateCalled() {\n    isOpenTermLoan_ = true;\n} catch { }"
+                        },
+                        "swc": {
+                            "id": "SWC-107",
+                            "title": "Reentrancy"
+                        },
+                        "confidence": {
+                            "score": 0.9,
+                            "rating": "Very High"
+                        },
+                        "aiExplanation": {
+                            "summary": "Reentrancy vulnerability detected",
+                            "impact": "Unauthorized contract state changes or fund theft"
+                        }
+                    }
+                ]
+            };
+            initializeView();
+        }
+
+        function initializeView() {
+            renderMetrics();
+            renderStats();
+            applyFilters();
+            document.getElementById('timestamp').textContent = reportData.metadata.analysisTimestamp;
+        }
+
+        function renderMetrics() {
+            const metrics = [
+                {
+                    label: 'Total Findings',
+                    value: reportData.metadata.totalFindings,
+                    color: '#667eea'
+                },
+                {
+                    label: 'Risk Level',
+                    value: reportData.scoring.riskLevel,
+                    color: '#dc3545'
+                },
+                {
+                    label: 'Overall Score',
+                    value: reportData.scoring.overallScore.toFixed(2),
+                    color: '#764ba2'
+                }
+            ];
+
+            const grid = document.getElementById('metricsGrid');
+            grid.innerHTML = metrics.map(m => `
+                <div class="metric-card" style="background: linear-gradient(135deg, ${m.color} 0%, ${m.color}dd 100%)">
+                    <div class="metric-value">${m.value}</div>
+                    <div class="metric-label">${m.label}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderStats() {
+            const bySeverity = reportData.summary.bySeverity;
+            const stats = [
+                { label: 'Critical', value: bySeverity.critical, color: '#dc3545' },
+                { label: 'High', value: bySeverity.high, color: '#fd7e14' },
+                { label: 'Medium', value: bySeverity.medium, color: '#ffc107' },
+                { label: 'Low', value: bySeverity.low, color: '#28a745' }
+            ];
+
+            const row = document.getElementById('statsRow');
+            row.innerHTML = stats.map(s => `
+                <div class="stat-item">
+                    <div class="stat-label">${s.label}</div>
+                    <div class="stat-value" style="color: ${s.color}">${s.value}</div>
+                </div>
+            `).join('');
+        }
+
+        function applyFilters() {
+            filteredFindings = reportData.findings.filter(finding => {
+                const typeFilter = document.getElementById('typeFilter').value;
+                const severityFilter = document.getElementById('severityFilter').value;
+                const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+                const matchesType = !typeFilter || finding.type === typeFilter;
+                const matchesSeverity = !severityFilter || finding.severity.toLowerCase() === severityFilter;
+                const matchesSearch = !searchTerm || 
+                    finding.title.toLowerCase().includes(searchTerm) ||
+                    finding.description.toLowerCase().includes(searchTerm) ||
+                    finding.id.toLowerCase().includes(searchTerm);
+
+                return matchesType && matchesSeverity && matchesSearch;
+            });
+
+            currentPage = 1;
+            renderFindings();
+        }
+
+        function renderFindings() {
+            const container = document.getElementById('findingsContainer');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedFindings = filteredFindings.slice(start, end);
+
+            if (paginatedFindings.length === 0) {
+                container.innerHTML = '<div class="no-results">No findings match your filters.</div>';
+            } else {
+                container.innerHTML = paginatedFindings.map(finding => `
+                    <div class="finding-card ${finding.severity.toLowerCase()}">
+                        <div class="finding-header">
+                            <div class="finding-title">${finding.title}</div>
+                            <span class="severity-badge severity-${finding.severity.toLowerCase()}">
+                                ${finding.severity.toUpperCase()}
+                            </span>
+                        </div>
+
+                        <div class="finding-body">
+                            <div class="finding-description">${finding.description}</div>
+                            
+                            <div class="finding-location">
+                                📍 ${finding.location.file}:${finding.location.line}:${finding.location.column}
+                            </div>
+
+                            ${finding.codeSnippet ? `
+                                <div><strong>Code Snippet:</strong></div>
+                                <div class="code-snippet">${escapeHtml(finding.codeSnippet.code)}</div>
+                            ` : ''}
+
+                            ${finding.swc ? `
+                                <div class="swc-reference">
+                                    🔗 <strong>${finding.swc.id}</strong> - ${finding.swc.title}
+                                    <a href="https://swcregistry.io/${finding.swc.id}" target="_blank">[details]</a>
+                                </div>
+                            ` : ''}
+
+                            <div style="margin: 15px 0;">
+                                <strong>Confidence:</strong>
+                                <span class="confidence-score">${(finding.confidence.score * 100).toFixed(0)}% - ${finding.confidence.rating}</span>
+                            </div>
+
+                            ${finding.aiExplanation ? `
+                                <div class="ai-explanation">
+                                    <div class="ai-explanation-header">🤖 AI Analysis</div>
+                                    <p><strong>Technical Details:</strong> ${finding.aiExplanation.technicalDetails || 'N/A'}</p>
+                                    <p><strong>Impact:</strong> ${finding.aiExplanation.impact || 'N/A'}</p>
+                                    <p><strong>Likelihood:</strong> ${finding.aiExplanation.likelihood || 'N/A'}</p>
+                                </div>
+                            ` : ''}
+
+                            ${finding.aiExplanation && finding.aiExplanation.mitigation ? `
+                                <div class="mitigation-list">
+                                    <h4>✅ Mitigation Strategies</h4>
+                                    <ul>
+                                        ${finding.aiExplanation.mitigation.map(m => `<li>${m}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const container = document.getElementById('pagination');
+            const totalPages = Math.ceil(filteredFindings.length / itemsPerPage);
+
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            if (currentPage > 1) {
+                html += `<button onclick="previousPage()">← Previous</button>`;
+            }
+
+            html += `<span>Page ${currentPage} of ${totalPages}</span>`;
+
+            if (currentPage < totalPages) {
+                html += `<button onclick="nextPage()">Next →</button>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function nextPage() {
+            const totalPages = Math.ceil(filteredFindings.length / itemsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderFindings();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderFindings();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('typeFilter').value = '';
+            document.getElementById('severityFilter').value = '';
+            document.getElementById('searchInput').value = '';
+            applyFilters();
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // Event listeners
+        document.getElementById('typeFilter').addEventListener('change', applyFilters);
+        document.getElementById('severityFilter').addEventListener('change', applyFilters);
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', loadReport);
+    </script>
+</body>
+</html>

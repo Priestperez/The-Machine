@@ -1,0 +1,87 @@
+name: The-Machine Smart Contract Analysis
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'contracts/**'
+      - '.github/workflows/analysis.yml'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'contracts/**'
+
+jobs:
+  security-analysis:
+    runs-on: ubuntu-latest
+    name: Analyze Smart Contracts
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install Dependencies
+        run: npm install
+      
+      - name: Run The-Machine Analyzer
+        uses: ./ci/github-action
+        with:
+          contracts-path: ./contracts
+          ai-provider: local
+          enable-exploit-simulation: true
+          report-format: markdown
+          fail-on-critical: true
+      
+      - name: Archive Reports
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: security-analysis-reports
+          path: reports/
+          retention-days: 30
+      
+      - name: Generate Summary
+        if: always()
+        run: |
+          echo "## 🔍 Smart Contract Security Analysis" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Reports have been generated and attached as artifacts." >> $GITHUB_STEP_SUMMARY
+          if [ -f reports/*.md ]; then
+            echo "" >> $GITHUB_STEP_SUMMARY
+            cat reports/*.md >> $GITHUB_STEP_SUMMARY
+          fi
+
+  # Additional jobs can be added for staging/production deployments
+  deployment:
+    runs-on: ubuntu-latest
+    needs: security-analysis
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    name: Deploy to Testnet
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install Dependencies
+        run: npm install
+      
+      - name: Deploy to Testnet
+        env:
+          TESTNET_RPC: ${{ secrets.TESTNET_RPC }}
+          DEPLOYER_KEY: ${{ secrets.DEPLOYER_KEY }}
+        run: |
+          echo "Deploying audited contracts to testnet..."
+          # npm run deploy:testnet

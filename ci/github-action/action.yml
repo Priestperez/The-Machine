@@ -1,0 +1,103 @@
+name: Smart Contract Analysis
+description: 'Analyze Solidity smart contracts for vulnerabilities using The-Machine'
+author: 'The-Machine'
+
+inputs:
+  contracts-path:
+    description: 'Path to smart contracts directory'
+    required: true
+    default: './contracts'
+  
+  ai-provider:
+    description: 'AI provider for explanations (openai, anthropic, local)'
+    required: false
+    default: 'local'
+  
+  enable-exploit-simulation:
+    description: 'Enable exploit simulation'
+    required: false
+    default: 'true'
+  
+  report-format:
+    description: 'Report format (json, markdown, html)'
+    required: false
+    default: 'markdown'
+  
+  fail-on-critical:
+    description: 'Fail workflow if critical issues found'
+    required: false
+    default: 'true'
+
+outputs:
+  report:
+    description: 'Path to generated report'
+    value: ${{ steps.analyze.outputs.report }}
+  
+  critical-count:
+    description: 'Number of critical findings'
+    value: ${{ steps.analyze.outputs.critical-count }}
+  
+  total-findings:
+    description: 'Total number of findings'
+    value: ${{ steps.analyze.outputs.total-findings }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: Install The-Machine
+      shell: bash
+      run: |
+        npm install -g the-machine
+    
+    - name: Run Analysis
+      id: analyze
+      shell: bash
+      run: |
+        the-machine project ${{ inputs.contracts-path }} \
+          --ai-provider ${{ inputs.ai-provider }} \
+          --enable-exploit-simulation ${{ inputs.enable-exploit-simulation }} \
+          --format ${{ inputs.report-format }}
+        
+        # Extract metrics from report
+        CRITICAL=$(grep -c '"severity": "CRITICAL"' reports/*.json || echo 0)
+        TOTAL=$(grep -c '"id":' reports/*.json || echo 0)
+        
+        echo "critical-count=$CRITICAL" >> $GITHUB_OUTPUT
+        echo "total-findings=$TOTAL" >> $GITHUB_OUTPUT
+        echo "report=reports/analysis.md" >> $GITHUB_OUTPUT
+    
+    - name: Check Critical Issues
+      shell: bash
+      if: ${{ inputs.fail-on-critical == 'true' && steps.analyze.outputs.critical-count > 0 }}
+      run: |
+        echo "❌ Critical vulnerabilities found: ${{ steps.analyze.outputs.critical-count }}"
+        exit 1
+    
+    - name: Upload Report
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: security-report
+        path: reports/
+    
+    - name: Comment PR
+      uses: actions/github-script@v6
+      if: github.event_name == 'pull_request'
+      with:
+        script: |
+          const fs = require('fs');
+          const report = fs.readFileSync('reports/analysis.md', 'utf8');
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: report
+          });

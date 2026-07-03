@@ -1,0 +1,145 @@
+version: 2.1
+
+description: The-Machine Smart Contract Security Analysis Orb
+
+executors:
+  node:
+    docker:
+      - image: cimg/node:18.0
+    working_directory: ~/project
+
+commands:
+  analyze-contracts:
+    description: Run The-Machine contract analysis
+    parameters:
+      contracts-path:
+        type: string
+        default: ./contracts
+        description: Path to contracts directory
+      ai-provider:
+        type: string
+        default: local
+        description: AI provider for explanations
+      fail-on-critical:
+        type: boolean
+        default: true
+        description: Fail if critical issues found
+    steps:
+      - run:
+          name: Install The-Machine
+          command: npm install -g the-machine
+      
+      - run:
+          name: Run Analysis
+          command: |
+            the-machine project << parameters.contracts-path >> \
+              --ai-provider << parameters.ai-provider >> \
+              --format markdown
+      
+      - run:
+          name: Check for Critical Issues
+          command: |
+            if << parameters.fail-on-critical >>; then
+              CRITICAL_COUNT=$(grep -c '"severity": "CRITICAL"' reports/*.json || echo 0)
+              if [ $CRITICAL_COUNT -gt 0 ]; then
+                echo "Found $CRITICAL_COUNT critical vulnerabilities"
+                exit 1
+              fi
+            fi
+      
+      - store_artifacts:
+          path: reports
+          destination: security-reports
+
+  upload-to-s3:
+    description: Upload analysis reports to S3
+    parameters:
+      bucket:
+        type: string
+        description: S3 bucket name
+      region:
+        type: string
+        default: us-east-1
+        description: AWS region
+    steps:
+      - run:
+          name: Upload Reports
+          command: |
+            aws s3 cp reports/ s3://<< parameters.bucket >>/reports/ \
+              --region << parameters.region >> \
+              --recursive
+
+jobs:
+  analyze:
+    description: Analyze smart contracts
+    executor: node
+    parameters:
+      contracts-path:
+        type: string
+        default: ./contracts
+      ai-provider:
+        type: string
+        default: local
+      fail-on-critical:
+        type: boolean
+        default: true
+    steps:
+      - checkout
+      - analyze-contracts:
+          contracts-path: << parameters.contracts-path >>
+          ai-provider: << parameters.ai-provider >>
+          fail-on-critical: << parameters.fail-on-critical >>
+
+  analyze-and-upload:
+    description: Analyze and upload to S3
+    executor: node
+    parameters:
+      contracts-path:
+        type: string
+        default: ./contracts
+      ai-provider:
+        type: string
+        default: local
+      s3-bucket:
+        type: string
+      aws-region:
+        type: string
+        default: us-east-1
+    steps:
+      - checkout
+      - analyze-contracts:
+          contracts-path: << parameters.contracts-path >>
+          ai-provider: << parameters.ai-provider >>
+      - upload-to-s3:
+          bucket: << parameters.s3-bucket >>
+          region: << parameters.aws-region >>
+
+examples:
+  basic-analysis:
+    description: Basic contract analysis
+    usage:
+      version: 2.1
+      orbs:
+        the-machine: the-machine/orb@1.0.0
+      workflows:
+        analyze:
+          jobs:
+            - the-machine/analyze:
+                contracts-path: ./contracts
+                ai-provider: local
+                fail-on-critical: true
+
+  analyze-and-store:
+    description: Analyze and store reports
+    usage:
+      version: 2.1
+      orbs:
+        the-machine: the-machine/orb@1.0.0
+      workflows:
+        analyze:
+          jobs:
+            - the-machine/analyze-and-upload:
+                contracts-path: ./contracts
+                ai-provider: anthropic
+                s3-bucket: my-security-reports
+                aws-region: us-west-2

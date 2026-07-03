@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x]
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          cd vscode-extension && npm ci
+
+      - name: Build project
+        run: |
+          npm run build
+          cd vscode-extension && npm run compile
+
+      - name: Run tests
+        run: |
+          # placeholder for tests if available
+          echo "No tests defined yet"
+
+      - name: Analyze sample contract
+        run: |
+          echo "pragma solidity ^0.8.0; contract Sample { function foo() public {} }" > sample.sol
+          npx ts-node src/cli.ts analyze sample.sol -f sarif -o ./reports
+
+      - name: Upload SARIF results
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: ./reports/*.sarif
+          category: 'smart-contract-security'
+
+      - name: Package VS Code extension
+        run: |
+          cd vscode-extension
+          npx vsce package
+        continue-on-error: true

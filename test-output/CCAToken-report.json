@@ -1,0 +1,1105 @@
+{
+  "metadata": {
+    "contractName": "CCAToken",
+    "filePath": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+    "analyzerVersion": "0.1.0",
+    "analysisTimestamp": "2026-04-05T02:22:43.915Z",
+    "totalFindings": 17
+  },
+  "summary": {
+    "totalFindings": 17,
+    "bySeverity": {
+      "critical": 2,
+      "high": 5,
+      "medium": 10,
+      "low": 0,
+      "info": 0
+    },
+    "uniqueVulnerabilityTypes": [
+      "REENTRANCY",
+      "ACCESS_CONTROL",
+      "TOKEN_MINT_BURN"
+    ],
+    "averageSeverity": 6.470588235294118
+  },
+  "scoring": {
+    "overallScore": 6.78,
+    "riskLevel": "CRITICAL",
+    "scoreBreakdown": {
+      "vulnerabilityScore": 5.5,
+      "codeComplexity": 7.4,
+      "bestPractices": 10
+    },
+    "recommendations": [
+      "Address 2 critical vulnerability (ies) immediately",
+      "Review and strengthen access control mechanisms",
+      "Implement reentrancy guards (e.g., OpenZeppelin ReentrancyGuard)",
+      "Consider professional smart contract audit given the number of issues"
+    ]
+  },
+  "remediation": [
+    {
+      "id": "CCAToken-REENTRANCY-46-1775355762137",
+      "type": "REENTRANCY",
+      "title": "Reentrancy Vulnerability",
+      "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+      "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+      "references": [
+        "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+      ]
+    },
+    {
+      "id": "CCAToken-REENTRANCY-47-1775355762137",
+      "type": "REENTRANCY",
+      "title": "Reentrancy Vulnerability",
+      "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+      "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+      "references": [
+        "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+      ]
+    },
+    {
+      "id": "CCAToken-REENTRANCY-48-1775355762137",
+      "type": "REENTRANCY",
+      "title": "Reentrancy Vulnerability",
+      "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+      "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+      "references": [
+        "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+      ]
+    },
+    {
+      "id": "CCAToken-REENTRANCY-49-1775355762138",
+      "type": "REENTRANCY",
+      "title": "Reentrancy Vulnerability",
+      "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+      "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+      "references": [
+        "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+      ]
+    },
+    {
+      "id": "CCAToken-REENTRANCY-50-1775355762138",
+      "type": "REENTRANCY",
+      "title": "Reentrancy Vulnerability",
+      "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+      "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+      "references": [
+        "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+      ]
+    },
+    {
+      "id": "CCAToken-REENTRANCY-53-1775355762138",
+      "type": "REENTRANCY",
+      "title": "Reentrancy Vulnerability",
+      "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+      "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+      "references": [
+        "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+      ]
+    },
+    {
+      "id": "CCAToken-REENTRANCY-99-1775355762165",
+      "type": "REENTRANCY",
+      "title": "Reentrancy Vulnerability",
+      "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+      "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+      "references": [
+        "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+      ]
+    },
+    {
+      "id": "CCAToken-REENTRANCY-106-1775355762166",
+      "type": "REENTRANCY",
+      "title": "Reentrancy Vulnerability",
+      "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+      "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+      "references": [
+        "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+      ]
+    },
+    {
+      "id": "CCAToken-ACCESS_CONTROL-42-1775355762402",
+      "type": "ACCESS_CONTROL",
+      "title": "Missing Access Control",
+      "fix": "Enforce access permissions using module-specific modifiers onlyOwner, onlyRole, etc., and fail early.",
+      "poc": "modifier onlyOwner() { require(msg.sender == owner, \"Not owner\"); _; }\nfunction setFee(uint256 fee) external onlyOwner { ... }",
+      "references": [
+        "https://docs.openzeppelin.com/contracts/4.x/api/access#Ownable"
+      ]
+    },
+    {
+      "id": "CCAToken-ACCESS_CONTROL-98-1775355762402",
+      "type": "ACCESS_CONTROL",
+      "title": "Missing Access Control",
+      "fix": "Enforce access permissions using module-specific modifiers onlyOwner, onlyRole, etc., and fail early.",
+      "poc": "modifier onlyOwner() { require(msg.sender == owner, \"Not owner\"); _; }\nfunction setFee(uint256 fee) external onlyOwner { ... }",
+      "references": [
+        "https://docs.openzeppelin.com/contracts/4.x/api/access#Ownable"
+      ]
+    },
+    {
+      "id": "CCAToken-ACCESS_CONTROL-105-1775355762402",
+      "type": "ACCESS_CONTROL",
+      "title": "Missing Access Control",
+      "fix": "Enforce access permissions using module-specific modifiers onlyOwner, onlyRole, etc., and fail early.",
+      "poc": "modifier onlyOwner() { require(msg.sender == owner, \"Not owner\"); _; }\nfunction setFee(uint256 fee) external onlyOwner { ... }",
+      "references": [
+        "https://docs.openzeppelin.com/contracts/4.x/api/access#Ownable"
+      ]
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-70-1775355763907",
+      "type": "TOKEN_MINT_BURN",
+      "title": "Mint/Burn Authorization Missing",
+      "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+      "poc": "n/a",
+      "references": []
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-70-1775355763907",
+      "type": "TOKEN_MINT_BURN",
+      "title": "Missing totalSupply Update",
+      "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+      "poc": "n/a",
+      "references": []
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-70-1775355763907",
+      "type": "TOKEN_MINT_BURN",
+      "title": "Missing Mint/Burn Event",
+      "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+      "poc": "n/a",
+      "references": []
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-76-1775355763908",
+      "type": "TOKEN_MINT_BURN",
+      "title": "Mint/Burn Authorization Missing",
+      "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+      "poc": "n/a",
+      "references": []
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-76-1775355763908",
+      "type": "TOKEN_MINT_BURN",
+      "title": "Missing totalSupply Update",
+      "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+      "poc": "n/a",
+      "references": []
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-76-1775355763908",
+      "type": "TOKEN_MINT_BURN",
+      "title": "Missing Mint/Burn Event",
+      "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+      "poc": "n/a",
+      "references": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "CCAToken-REENTRANCY-46-1775355762137",
+      "type": "REENTRANCY",
+      "severity": "MEDIUM",
+      "title": "Reentrancy Vulnerability",
+      "description": "\nExternal call call to address occurs before state update of .\nExploitability Score: 4/10\nBug Bounty Eligible: NO\n\nThis MAY allow reentrancy if attacker controls the target.\n    ",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 46,
+        "column": 30,
+        "startLine": 46,
+        "endLine": 46
+      },
+      "codeSnippet": {
+        "code": "        initializer\r\n    {\r\n        if (_accessControl == address(0)) revert ZeroAddressNotValid();\r\n        __Access_init(_accessControl);\r\n        __ERC20_init(_name, _symbol);\r\n        __ERC20Permit_init(_name);\r\n        __Pausable_init();\r",
+        "language": "solidity",
+        "highlightLines": [
+          3
+        ]
+      },
+      "swc": {
+        "id": "SWC-107",
+        "registryUrl": "https://swcregistry.io/SWC-107",
+        "title": "Reentrancy",
+        "cwe": "CWE-663"
+      },
+      "confidence": {
+        "score": 0.4,
+        "rating": "Low"
+      },
+      "detectionMethod": "ReentrancyDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+        "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+        "references": [
+          "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+        ]
+      },
+      "aiExplanation": {
+        "summary": "Reentrancy vulnerability detected",
+        "technicalDetails": "External calls made before state updates. An attacker can recursively call back into the contract.",
+        "impact": "Unauthorized contract state changes or fund theft",
+        "likelihood": "HIGH",
+        "mitigation": [
+          "Use checks-effects-interactions pattern",
+          "Add OpenZeppelin ReentrancyGuard",
+          "Update state before external calls"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.911Z"
+      }
+    },
+    {
+      "id": "CCAToken-REENTRANCY-47-1775355762137",
+      "type": "REENTRANCY",
+      "severity": "MEDIUM",
+      "title": "Reentrancy Vulnerability",
+      "description": "\nExternal call call to __Access_init occurs before state update of .\nExploitability Score: 4/10\nBug Bounty Eligible: NO\n\nThis MAY allow reentrancy if attacker controls the target.\n    ",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 47,
+        "column": 8,
+        "startLine": 47,
+        "endLine": 47
+      },
+      "codeSnippet": {
+        "code": "    {\r\n        if (_accessControl == address(0)) revert ZeroAddressNotValid();\r\n        __Access_init(_accessControl);\r\n        __ERC20_init(_name, _symbol);\r\n        __ERC20Permit_init(_name);\r\n        __Pausable_init();\r\n       \r",
+        "language": "solidity",
+        "highlightLines": [
+          3
+        ]
+      },
+      "swc": {
+        "id": "SWC-107",
+        "registryUrl": "https://swcregistry.io/SWC-107",
+        "title": "Reentrancy",
+        "cwe": "CWE-663"
+      },
+      "confidence": {
+        "score": 0.4,
+        "rating": "Low"
+      },
+      "detectionMethod": "ReentrancyDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+        "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+        "references": [
+          "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+        ]
+      },
+      "aiExplanation": {
+        "summary": "Reentrancy vulnerability detected",
+        "technicalDetails": "External calls made before state updates. An attacker can recursively call back into the contract.",
+        "impact": "Unauthorized contract state changes or fund theft",
+        "likelihood": "HIGH",
+        "mitigation": [
+          "Use checks-effects-interactions pattern",
+          "Add OpenZeppelin ReentrancyGuard",
+          "Update state before external calls"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.912Z"
+      }
+    },
+    {
+      "id": "CCAToken-REENTRANCY-48-1775355762137",
+      "type": "REENTRANCY",
+      "severity": "MEDIUM",
+      "title": "Reentrancy Vulnerability",
+      "description": "\nExternal call call to __ERC20_init occurs before state update of .\nExploitability Score: 4/10\nBug Bounty Eligible: NO\n\nThis MAY allow reentrancy if attacker controls the target.\n    ",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 48,
+        "column": 8,
+        "startLine": 48,
+        "endLine": 48
+      },
+      "codeSnippet": {
+        "code": "        if (_accessControl == address(0)) revert ZeroAddressNotValid();\r\n        __Access_init(_accessControl);\r\n        __ERC20_init(_name, _symbol);\r\n        __ERC20Permit_init(_name);\r\n        __Pausable_init();\r\n       \r\n\r",
+        "language": "solidity",
+        "highlightLines": [
+          3
+        ]
+      },
+      "swc": {
+        "id": "SWC-107",
+        "registryUrl": "https://swcregistry.io/SWC-107",
+        "title": "Reentrancy",
+        "cwe": "CWE-663"
+      },
+      "confidence": {
+        "score": 0.4,
+        "rating": "Low"
+      },
+      "detectionMethod": "ReentrancyDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+        "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+        "references": [
+          "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+        ]
+      },
+      "aiExplanation": {
+        "summary": "Reentrancy vulnerability detected",
+        "technicalDetails": "External calls made before state updates. An attacker can recursively call back into the contract.",
+        "impact": "Unauthorized contract state changes or fund theft",
+        "likelihood": "HIGH",
+        "mitigation": [
+          "Use checks-effects-interactions pattern",
+          "Add OpenZeppelin ReentrancyGuard",
+          "Update state before external calls"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.912Z"
+      }
+    },
+    {
+      "id": "CCAToken-REENTRANCY-49-1775355762138",
+      "type": "REENTRANCY",
+      "severity": "MEDIUM",
+      "title": "Reentrancy Vulnerability",
+      "description": "\nExternal call call to __ERC20Permit_init occurs before state update of .\nExploitability Score: 4/10\nBug Bounty Eligible: NO\n\nThis MAY allow reentrancy if attacker controls the target.\n    ",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 49,
+        "column": 8,
+        "startLine": 49,
+        "endLine": 49
+      },
+      "codeSnippet": {
+        "code": "        __Access_init(_accessControl);\r\n        __ERC20_init(_name, _symbol);\r\n        __ERC20Permit_init(_name);\r\n        __Pausable_init();\r\n       \r\n\r\n        if (_zap == address(0)) revert ZeroAddressNotValid();\r",
+        "language": "solidity",
+        "highlightLines": [
+          3
+        ]
+      },
+      "swc": {
+        "id": "SWC-107",
+        "registryUrl": "https://swcregistry.io/SWC-107",
+        "title": "Reentrancy",
+        "cwe": "CWE-663"
+      },
+      "confidence": {
+        "score": 0.4,
+        "rating": "Low"
+      },
+      "detectionMethod": "ReentrancyDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+        "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+        "references": [
+          "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+        ]
+      },
+      "aiExplanation": {
+        "summary": "Reentrancy vulnerability detected",
+        "technicalDetails": "External calls made before state updates. An attacker can recursively call back into the contract.",
+        "impact": "Unauthorized contract state changes or fund theft",
+        "likelihood": "HIGH",
+        "mitigation": [
+          "Use checks-effects-interactions pattern",
+          "Add OpenZeppelin ReentrancyGuard",
+          "Update state before external calls"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.912Z"
+      }
+    },
+    {
+      "id": "CCAToken-REENTRANCY-50-1775355762138",
+      "type": "REENTRANCY",
+      "severity": "MEDIUM",
+      "title": "Reentrancy Vulnerability",
+      "description": "\nExternal call call to __Pausable_init occurs before state update of .\nExploitability Score: 4/10\nBug Bounty Eligible: NO\n\nThis MAY allow reentrancy if attacker controls the target.\n    ",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 50,
+        "column": 8,
+        "startLine": 50,
+        "endLine": 50
+      },
+      "codeSnippet": {
+        "code": "        __ERC20_init(_name, _symbol);\r\n        __ERC20Permit_init(_name);\r\n        __Pausable_init();\r\n       \r\n\r\n        if (_zap == address(0)) revert ZeroAddressNotValid();\r\n        getCCATokenStorage().zap = _zap;\r",
+        "language": "solidity",
+        "highlightLines": [
+          3
+        ]
+      },
+      "swc": {
+        "id": "SWC-107",
+        "registryUrl": "https://swcregistry.io/SWC-107",
+        "title": "Reentrancy",
+        "cwe": "CWE-663"
+      },
+      "confidence": {
+        "score": 0.4,
+        "rating": "Low"
+      },
+      "detectionMethod": "ReentrancyDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+        "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+        "references": [
+          "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+        ]
+      },
+      "aiExplanation": {
+        "summary": "Reentrancy vulnerability detected",
+        "technicalDetails": "External calls made before state updates. An attacker can recursively call back into the contract.",
+        "impact": "Unauthorized contract state changes or fund theft",
+        "likelihood": "HIGH",
+        "mitigation": [
+          "Use checks-effects-interactions pattern",
+          "Add OpenZeppelin ReentrancyGuard",
+          "Update state before external calls"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.912Z"
+      }
+    },
+    {
+      "id": "CCAToken-REENTRANCY-53-1775355762138",
+      "type": "REENTRANCY",
+      "severity": "MEDIUM",
+      "title": "Reentrancy Vulnerability",
+      "description": "\nExternal call call to address occurs before state update of .\nExploitability Score: 4/10\nBug Bounty Eligible: NO\n\nThis MAY allow reentrancy if attacker controls the target.\n    ",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 53,
+        "column": 20,
+        "startLine": 53,
+        "endLine": 53
+      },
+      "codeSnippet": {
+        "code": "       \r\n\r\n        if (_zap == address(0)) revert ZeroAddressNotValid();\r\n        getCCATokenStorage().zap = _zap;\r\n        _pause(); // pause exchange functionality by default\r\n    }\r\n\r",
+        "language": "solidity",
+        "highlightLines": [
+          3
+        ]
+      },
+      "swc": {
+        "id": "SWC-107",
+        "registryUrl": "https://swcregistry.io/SWC-107",
+        "title": "Reentrancy",
+        "cwe": "CWE-663"
+      },
+      "confidence": {
+        "score": 0.4,
+        "rating": "Low"
+      },
+      "detectionMethod": "ReentrancyDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+        "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+        "references": [
+          "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+        ]
+      },
+      "aiExplanation": {
+        "summary": "Reentrancy vulnerability detected",
+        "technicalDetails": "External calls made before state updates. An attacker can recursively call back into the contract.",
+        "impact": "Unauthorized contract state changes or fund theft",
+        "likelihood": "HIGH",
+        "mitigation": [
+          "Use checks-effects-interactions pattern",
+          "Add OpenZeppelin ReentrancyGuard",
+          "Update state before external calls"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.912Z"
+      }
+    },
+    {
+      "id": "CCAToken-REENTRANCY-99-1775355762165",
+      "type": "REENTRANCY",
+      "severity": "MEDIUM",
+      "title": "Reentrancy Vulnerability",
+      "description": "\nExternal call call to address occurs before state update of .\nExploitability Score: 4/10\nBug Bounty Eligible: NO\n\nThis MAY allow reentrancy if attacker controls the target.\n    ",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 99,
+        "column": 22,
+        "startLine": 99,
+        "endLine": 99
+      },
+      "codeSnippet": {
+        "code": "    /// @inheritdoc ICCAToken\r\n    function setAsset(address _asset) external checkAccess(this.setAsset.selector) {\r\n        if (_asset == address(0)) revert ZeroAddressNotValid();\r\n        getCCATokenStorage().asset = _asset;\r\n        emit SetAsset(_asset);\r\n    }\r\n\r",
+        "language": "solidity",
+        "highlightLines": [
+          3
+        ]
+      },
+      "swc": {
+        "id": "SWC-107",
+        "registryUrl": "https://swcregistry.io/SWC-107",
+        "title": "Reentrancy",
+        "cwe": "CWE-663"
+      },
+      "confidence": {
+        "score": 0.4,
+        "rating": "Low"
+      },
+      "detectionMethod": "ReentrancyDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+        "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+        "references": [
+          "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+        ]
+      },
+      "aiExplanation": {
+        "summary": "Reentrancy vulnerability detected",
+        "technicalDetails": "External calls made before state updates. An attacker can recursively call back into the contract.",
+        "impact": "Unauthorized contract state changes or fund theft",
+        "likelihood": "HIGH",
+        "mitigation": [
+          "Use checks-effects-interactions pattern",
+          "Add OpenZeppelin ReentrancyGuard",
+          "Update state before external calls"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.912Z"
+      }
+    },
+    {
+      "id": "CCAToken-REENTRANCY-106-1775355762166",
+      "type": "REENTRANCY",
+      "severity": "MEDIUM",
+      "title": "Reentrancy Vulnerability",
+      "description": "\nExternal call call to zap occurs before state update of unknown[...].\nExploitability Score: 4/10\nBug Bounty Eligible: NO\n\nThis MAY allow reentrancy if attacker controls the target.\n    ",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 106,
+        "column": 21,
+        "startLine": 106,
+        "endLine": 106
+      },
+      "codeSnippet": {
+        "code": "    /// @inheritdoc ICCAToken\r\n    function setWhitelist(address _user, bool _whitelisted) external checkAccess(this.setWhitelist.selector) {\r\n        if (_user == zap()) revert ZapAddressCannotBeWhitelisted();\r\n        getCCATokenStorage().whitelist[_user] = _whitelisted;\r\n        emit SetWhitelist(_user, _whitelisted);\r\n    }\r\n\r",
+        "language": "solidity",
+        "highlightLines": [
+          3
+        ]
+      },
+      "swc": {
+        "id": "SWC-107",
+        "registryUrl": "https://swcregistry.io/SWC-107",
+        "title": "Reentrancy",
+        "cwe": "CWE-663"
+      },
+      "confidence": {
+        "score": 0.4,
+        "rating": "Low"
+      },
+      "detectionMethod": "ReentrancyDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Apply the checks-effects-interactions pattern and/or OpenZeppelin ReentrancyGuard, and update storage before external calls.",
+        "poc": "function vulnerable() public payable { uint amount = balances[msg.sender]; require(amount > 0); (bool ok,) = msg.sender.call{value: amount}(\"\"); require(ok); balances[msg.sender] = 0; }\n// fix: balances[msg.sender] = 0; before call; add nonReentrant modifier.",
+        "references": [
+          "https://docs.openzeppelin.com/contracts/4.x/security-reentrancy"
+        ]
+      },
+      "aiExplanation": {
+        "summary": "Reentrancy vulnerability detected",
+        "technicalDetails": "External calls made before state updates. An attacker can recursively call back into the contract.",
+        "impact": "Unauthorized contract state changes or fund theft",
+        "likelihood": "HIGH",
+        "mitigation": [
+          "Use checks-effects-interactions pattern",
+          "Add OpenZeppelin ReentrancyGuard",
+          "Update state before external calls"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.912Z"
+      }
+    },
+    {
+      "id": "CCAToken-ACCESS_CONTROL-42-1775355762402",
+      "type": "ACCESS_CONTROL",
+      "severity": "HIGH",
+      "title": "Missing Access Control",
+      "description": "Function 'initialize' is external and modifies state but lacks access control modifiers. Consider adding require statements or modifiers like onlyOwner.",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 42,
+        "column": 0,
+        "startLine": 42,
+        "endLine": 56
+      },
+      "codeSnippet": {
+        "code": "\r\n    /// @inheritdoc ICCAToken\r\n    function initialize(address _accessControl, address _zap, string memory _name, string memory _symbol)\r\n        external\r\n        initializer\r\n    {\r\n        if (_accessControl == address(0)) revert ZeroAddressNotValid();\r\n        __Access_init(_accessControl);\r\n        __ERC20_init(_name, _symbol);\r\n        __ERC20Permit_init(_name);\r\n        __Pausable_init();\r\n       \r\n\r\n        if (_zap == address(0)) revert ZeroAddressNotValid();\r\n        getCCATokenStorage().zap = _zap;\r\n        _pause(); // pause exchange functionality by default\r\n    }\r\n\r\n    /// @inheritdoc ICCAToken\r\n    function exchange(address _to, uint256 _amount) external whenNotPaused {\r\n        _exchange(_msgSender(), _to, _amount);\r",
+        "language": "solidity",
+        "highlightLines": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "swc": {
+        "id": "SWC-105",
+        "registryUrl": "https://swcregistry.io/SWC-105",
+        "title": "Unprotected Ether Withdrawal",
+        "cwe": "CWE-284"
+      },
+      "confidence": {
+        "score": 0.8,
+        "rating": "High"
+      },
+      "detectionMethod": "AccessControlDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Enforce access permissions using module-specific modifiers onlyOwner, onlyRole, etc., and fail early.",
+        "poc": "modifier onlyOwner() { require(msg.sender == owner, \"Not owner\"); _; }\nfunction setFee(uint256 fee) external onlyOwner { ... }",
+        "references": [
+          "https://docs.openzeppelin.com/contracts/4.x/api/access#Ownable"
+        ]
+      },
+      "aiExplanation": {
+        "summary": "Missing access control detected",
+        "technicalDetails": "Public/external function lacks authorization checks",
+        "impact": "Unauthorized users can call privileged functions",
+        "likelihood": "HIGH",
+        "mitigation": [
+          "Add require() statements for authorization",
+          "Use modifier pattern (onlyOwner, onlyAdmin)",
+          "Implement role-based access control"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.912Z"
+      }
+    },
+    {
+      "id": "CCAToken-ACCESS_CONTROL-98-1775355762402",
+      "type": "ACCESS_CONTROL",
+      "severity": "HIGH",
+      "title": "Missing Access Control",
+      "description": "Function 'setAsset' is external and modifies state but lacks access control modifiers. Consider adding require statements or modifiers like onlyOwner.",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 98,
+        "column": 0,
+        "startLine": 98,
+        "endLine": 102
+      },
+      "codeSnippet": {
+        "code": "\r\n    /// @inheritdoc ICCAToken\r\n    function setAsset(address _asset) external checkAccess(this.setAsset.selector) {\r\n        if (_asset == address(0)) revert ZeroAddressNotValid();\r\n        getCCATokenStorage().asset = _asset;\r\n        emit SetAsset(_asset);\r\n    }\r\n\r\n    /// @inheritdoc ICCAToken\r\n    function setWhitelist(address _user, bool _whitelisted) external checkAccess(this.setWhitelist.selector) {\r\n        if (_user == zap()) revert ZapAddressCannotBeWhitelisted();\r",
+        "language": "solidity",
+        "highlightLines": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "swc": {
+        "id": "SWC-105",
+        "registryUrl": "https://swcregistry.io/SWC-105",
+        "title": "Unprotected Ether Withdrawal",
+        "cwe": "CWE-284"
+      },
+      "confidence": {
+        "score": 0.8,
+        "rating": "High"
+      },
+      "detectionMethod": "AccessControlDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Enforce access permissions using module-specific modifiers onlyOwner, onlyRole, etc., and fail early.",
+        "poc": "modifier onlyOwner() { require(msg.sender == owner, \"Not owner\"); _; }\nfunction setFee(uint256 fee) external onlyOwner { ... }",
+        "references": [
+          "https://docs.openzeppelin.com/contracts/4.x/api/access#Ownable"
+        ]
+      },
+      "aiExplanation": {
+        "summary": "Missing access control detected",
+        "technicalDetails": "Public/external function lacks authorization checks",
+        "impact": "Unauthorized users can call privileged functions",
+        "likelihood": "HIGH",
+        "mitigation": [
+          "Add require() statements for authorization",
+          "Use modifier pattern (onlyOwner, onlyAdmin)",
+          "Implement role-based access control"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.913Z"
+      }
+    },
+    {
+      "id": "CCAToken-ACCESS_CONTROL-105-1775355762402",
+      "type": "ACCESS_CONTROL",
+      "severity": "HIGH",
+      "title": "Missing Access Control",
+      "description": "Function 'setWhitelist' is external and modifies state but lacks access control modifiers. Consider adding require statements or modifiers like onlyOwner.",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 105,
+        "column": 0,
+        "startLine": 105,
+        "endLine": 109
+      },
+      "codeSnippet": {
+        "code": "\r\n    /// @inheritdoc ICCAToken\r\n    function setWhitelist(address _user, bool _whitelisted) external checkAccess(this.setWhitelist.selector) {\r\n        if (_user == zap()) revert ZapAddressCannotBeWhitelisted();\r\n        getCCATokenStorage().whitelist[_user] = _whitelisted;\r\n        emit SetWhitelist(_user, _whitelisted);\r\n    }\r\n\r\n    /// @inheritdoc ICCAToken\r\n    function unpause() external checkAccess(this.unpause.selector) {\r\n        _unpause();\r",
+        "language": "solidity",
+        "highlightLines": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "swc": {
+        "id": "SWC-105",
+        "registryUrl": "https://swcregistry.io/SWC-105",
+        "title": "Unprotected Ether Withdrawal",
+        "cwe": "CWE-284"
+      },
+      "confidence": {
+        "score": 0.8,
+        "rating": "High"
+      },
+      "detectionMethod": "AccessControlDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Enforce access permissions using module-specific modifiers onlyOwner, onlyRole, etc., and fail early.",
+        "poc": "modifier onlyOwner() { require(msg.sender == owner, \"Not owner\"); _; }\nfunction setFee(uint256 fee) external onlyOwner { ... }",
+        "references": [
+          "https://docs.openzeppelin.com/contracts/4.x/api/access#Ownable"
+        ]
+      },
+      "aiExplanation": {
+        "summary": "Missing access control detected",
+        "technicalDetails": "Public/external function lacks authorization checks",
+        "impact": "Unauthorized users can call privileged functions",
+        "likelihood": "HIGH",
+        "mitigation": [
+          "Add require() statements for authorization",
+          "Use modifier pattern (onlyOwner, onlyAdmin)",
+          "Implement role-based access control"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.913Z"
+      }
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-70-1775355763907",
+      "type": "TOKEN_MINT_BURN",
+      "severity": "CRITICAL",
+      "title": "Mint/Burn Authorization Missing",
+      "description": "Function mint likely allows mint/burn without access control. Must require onlyOwner/OnlyRole or governance-controlled behavior to avoid inflation/deflation exploits.",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 70,
+        "column": 0,
+        "startLine": 70,
+        "endLine": 73
+      },
+      "codeSnippet": {
+        "code": "\r\n    /// @inheritdoc ICCAToken\r\n    function mint(address _to, uint256 _amount) external checkAccess(this.mint.selector) {\r\n        if (_amount == 0) revert ZeroAmountNotValid();\r\n        _mint(_to, _amount);\r\n    }\r\n\r\n    /// @inheritdoc ICCAToken\r\n    function burn(uint256 _amount) external checkAccess(this.burn.selector) {\r\n        _burn(_msgSender(), _amount);\r",
+        "language": "solidity",
+        "highlightLines": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "swc": {
+        "id": "SWC-137",
+        "registryUrl": "https://swcregistry.io/SWC-137",
+        "title": "Token Mint/Burn Manipulation",
+        "cwe": "CWE-385"
+      },
+      "confidence": {
+        "score": 0.97,
+        "rating": "Very High"
+      },
+      "detectionMethod": "TokenMintBurnDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+        "poc": "n/a",
+        "references": []
+      },
+      "aiExplanation": {
+        "summary": "Vulnerability requires review",
+        "technicalDetails": "Function mint likely allows mint/burn without access control. Must require onlyOwner/OnlyRole or governance-controlled behavior to avoid inflation/deflation exploits.",
+        "impact": "Potential security impact",
+        "likelihood": "UNKNOWN",
+        "mitigation": [
+          "Review the code carefully",
+          "Consider professional audit"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.913Z"
+      }
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-70-1775355763907",
+      "type": "TOKEN_MINT_BURN",
+      "severity": "HIGH",
+      "title": "Missing totalSupply Update",
+      "description": "Function mint may not update totalSupply properly. Verify that mint increments and burn decrements totalSupply atomically and safely.",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 70,
+        "column": 0,
+        "startLine": 70,
+        "endLine": 73
+      },
+      "codeSnippet": {
+        "code": "\r\n    /// @inheritdoc ICCAToken\r\n    function mint(address _to, uint256 _amount) external checkAccess(this.mint.selector) {\r\n        if (_amount == 0) revert ZeroAmountNotValid();\r\n        _mint(_to, _amount);\r\n    }\r\n\r\n    /// @inheritdoc ICCAToken\r\n    function burn(uint256 _amount) external checkAccess(this.burn.selector) {\r\n        _burn(_msgSender(), _amount);\r",
+        "language": "solidity",
+        "highlightLines": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "swc": {
+        "id": "SWC-137",
+        "registryUrl": "https://swcregistry.io/SWC-137",
+        "title": "Token Mint/Burn Manipulation",
+        "cwe": "CWE-385"
+      },
+      "confidence": {
+        "score": 0.9,
+        "rating": "Very High"
+      },
+      "detectionMethod": "TokenMintBurnDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+        "poc": "n/a",
+        "references": []
+      },
+      "aiExplanation": {
+        "summary": "Vulnerability requires review",
+        "technicalDetails": "Function mint may not update totalSupply properly. Verify that mint increments and burn decrements totalSupply atomically and safely.",
+        "impact": "Potential security impact",
+        "likelihood": "UNKNOWN",
+        "mitigation": [
+          "Review the code carefully",
+          "Consider professional audit"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.913Z"
+      }
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-70-1775355763907",
+      "type": "TOKEN_MINT_BURN",
+      "severity": "MEDIUM",
+      "title": "Missing Mint/Burn Event",
+      "description": "Function mint does not emit expected Transfer/Mint/Burn events. This breaks ERC-20 tracking and can hide malicious supply changes from off-chain monitors.",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 70,
+        "column": 0,
+        "startLine": 70,
+        "endLine": 73
+      },
+      "codeSnippet": {
+        "code": "\r\n    /// @inheritdoc ICCAToken\r\n    function mint(address _to, uint256 _amount) external checkAccess(this.mint.selector) {\r\n        if (_amount == 0) revert ZeroAmountNotValid();\r\n        _mint(_to, _amount);\r\n    }\r\n\r\n    /// @inheritdoc ICCAToken\r\n    function burn(uint256 _amount) external checkAccess(this.burn.selector) {\r\n        _burn(_msgSender(), _amount);\r",
+        "language": "solidity",
+        "highlightLines": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "swc": {
+        "id": "SWC-137",
+        "registryUrl": "https://swcregistry.io/SWC-137",
+        "title": "Token Mint/Burn Manipulation",
+        "cwe": "CWE-385"
+      },
+      "confidence": {
+        "score": 0.75,
+        "rating": "High"
+      },
+      "detectionMethod": "TokenMintBurnDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+        "poc": "n/a",
+        "references": []
+      },
+      "aiExplanation": {
+        "summary": "Vulnerability requires review",
+        "technicalDetails": "Function mint does not emit expected Transfer/Mint/Burn events. This breaks ERC-20 tracking and can hide malicious supply changes from off-chain monitors.",
+        "impact": "Potential security impact",
+        "likelihood": "UNKNOWN",
+        "mitigation": [
+          "Review the code carefully",
+          "Consider professional audit"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.913Z"
+      }
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-76-1775355763908",
+      "type": "TOKEN_MINT_BURN",
+      "severity": "CRITICAL",
+      "title": "Mint/Burn Authorization Missing",
+      "description": "Function burn likely allows mint/burn without access control. Must require onlyOwner/OnlyRole or governance-controlled behavior to avoid inflation/deflation exploits.",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 76,
+        "column": 0,
+        "startLine": 76,
+        "endLine": 78
+      },
+      "codeSnippet": {
+        "code": "\r\n    /// @inheritdoc ICCAToken\r\n    function burn(uint256 _amount) external checkAccess(this.burn.selector) {\r\n        _burn(_msgSender(), _amount);\r\n    }\r\n\r\n    /// @inheritdoc ICCAToken\r\n    function pause() external checkAccess(this.pause.selector) {\r\n        _pause();\r",
+        "language": "solidity",
+        "highlightLines": [
+          3,
+          4,
+          5
+        ]
+      },
+      "swc": {
+        "id": "SWC-137",
+        "registryUrl": "https://swcregistry.io/SWC-137",
+        "title": "Token Mint/Burn Manipulation",
+        "cwe": "CWE-385"
+      },
+      "confidence": {
+        "score": 0.97,
+        "rating": "Very High"
+      },
+      "detectionMethod": "TokenMintBurnDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+        "poc": "n/a",
+        "references": []
+      },
+      "aiExplanation": {
+        "summary": "Vulnerability requires review",
+        "technicalDetails": "Function burn likely allows mint/burn without access control. Must require onlyOwner/OnlyRole or governance-controlled behavior to avoid inflation/deflation exploits.",
+        "impact": "Potential security impact",
+        "likelihood": "UNKNOWN",
+        "mitigation": [
+          "Review the code carefully",
+          "Consider professional audit"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.913Z"
+      }
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-76-1775355763908",
+      "type": "TOKEN_MINT_BURN",
+      "severity": "HIGH",
+      "title": "Missing totalSupply Update",
+      "description": "Function burn may not update totalSupply properly. Verify that mint increments and burn decrements totalSupply atomically and safely.",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 76,
+        "column": 0,
+        "startLine": 76,
+        "endLine": 78
+      },
+      "codeSnippet": {
+        "code": "\r\n    /// @inheritdoc ICCAToken\r\n    function burn(uint256 _amount) external checkAccess(this.burn.selector) {\r\n        _burn(_msgSender(), _amount);\r\n    }\r\n\r\n    /// @inheritdoc ICCAToken\r\n    function pause() external checkAccess(this.pause.selector) {\r\n        _pause();\r",
+        "language": "solidity",
+        "highlightLines": [
+          3,
+          4,
+          5
+        ]
+      },
+      "swc": {
+        "id": "SWC-137",
+        "registryUrl": "https://swcregistry.io/SWC-137",
+        "title": "Token Mint/Burn Manipulation",
+        "cwe": "CWE-385"
+      },
+      "confidence": {
+        "score": 0.9,
+        "rating": "Very High"
+      },
+      "detectionMethod": "TokenMintBurnDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+        "poc": "n/a",
+        "references": []
+      },
+      "aiExplanation": {
+        "summary": "Vulnerability requires review",
+        "technicalDetails": "Function burn may not update totalSupply properly. Verify that mint increments and burn decrements totalSupply atomically and safely.",
+        "impact": "Potential security impact",
+        "likelihood": "UNKNOWN",
+        "mitigation": [
+          "Review the code carefully",
+          "Consider professional audit"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.913Z"
+      }
+    },
+    {
+      "id": "CCAToken-TOKEN_MINT_BURN-76-1775355763908",
+      "type": "TOKEN_MINT_BURN",
+      "severity": "MEDIUM",
+      "title": "Missing Mint/Burn Event",
+      "description": "Function burn does not emit expected Transfer/Mint/Burn events. This breaks ERC-20 tracking and can hide malicious supply changes from off-chain monitors.",
+      "location": {
+        "file": "C:\\Users\\uchen\\cap-contracts\\contracts\\ico\\CCAToken.sol",
+        "line": 76,
+        "column": 0,
+        "startLine": 76,
+        "endLine": 78
+      },
+      "codeSnippet": {
+        "code": "\r\n    /// @inheritdoc ICCAToken\r\n    function burn(uint256 _amount) external checkAccess(this.burn.selector) {\r\n        _burn(_msgSender(), _amount);\r\n    }\r\n\r\n    /// @inheritdoc ICCAToken\r\n    function pause() external checkAccess(this.pause.selector) {\r\n        _pause();\r",
+        "language": "solidity",
+        "highlightLines": [
+          3,
+          4,
+          5
+        ]
+      },
+      "swc": {
+        "id": "SWC-137",
+        "registryUrl": "https://swcregistry.io/SWC-137",
+        "title": "Token Mint/Burn Manipulation",
+        "cwe": "CWE-385"
+      },
+      "confidence": {
+        "score": 0.75,
+        "rating": "High"
+      },
+      "detectionMethod": "TokenMintBurnDetector",
+      "relatedFindings": [],
+      "remediation": {
+        "fix": "Review this finding and apply the appropriate security best practice for this vulnerability type.",
+        "poc": "n/a",
+        "references": []
+      },
+      "aiExplanation": {
+        "summary": "Vulnerability requires review",
+        "technicalDetails": "Function burn does not emit expected Transfer/Mint/Burn events. This breaks ERC-20 tracking and can hide malicious supply changes from off-chain monitors.",
+        "impact": "Potential security impact",
+        "likelihood": "UNKNOWN",
+        "mitigation": [
+          "Review the code carefully",
+          "Consider professional audit"
+        ],
+        "generatedAt": "2026-04-05T02:22:43.913Z"
+      }
+    }
+  ]
+}

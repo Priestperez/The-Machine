@@ -1,0 +1,44 @@
+{
+  "name": "the-machine-extension",
+  "displayName": "The-Machine Smart Contract Analyzer",
+  "description": "VS Code integration for The-Machine vulnerability analyzer",
+  "version": "1.0.0",
+  "publisher": "yourname",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Security",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:theMachine.analyze",
+    "onCommand:theMachine.showDashboard"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "theMachine.analyze",
+        "title": "The-Machine: Analyze Contract"
+      },
+      {
+        "command": "theMachine.showDashboard",
+        "title": "The-Machine: Show Risk Dashboard"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "postinstall": "node ./node_modules/vscode/bin/install"
+  },
+  "devDependencies": {
+    "typescript": "^4.0.0",
+    "vscode": "^1.1.37"
+  },
+  "dependencies": {
+    "the-machine": "file:.."
+  }
+}
